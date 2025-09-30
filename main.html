@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Feedback System</title>
+    <style>
+        body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('backg.jpg') center/cover no-repeat;
+    opacity: 0.5; /* Adjust opacity */
+    z-index: -1;
+}
+.main-box,
+.container
+.upper {
+    background: transparent;
+    box-shadow: none; /* Remove any shadows if unnecessary */
+}
+
+/* Optional: Add slight text shadow for better readability */
+h1, h2, label {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .name {
+            font-size: 60px;
+            text-align: left;
+            background-color: #254336;
+            color: bisque;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            height: 200px;
+            box-sizing: border-box;
+        }
+
+        .name img {
+            height:100%;
+            margin-right: 10px;
+            
+        }
+        .text-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.digital {
+    font-family: 'Poppins', sans-serif;
+    font-weight: bold;
+}
+
+.dastak {
+    font-family: 'Mukta', sans-serif;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 20px;
+    margin-top: 5px;
+}
+
+        .midname {
+            position: absolute;
+            top: 200px;
+            left: 0;
+            width: 100%;
+            background-color: #B7B597;
+            padding: 5px 0;
+            text-align: center;
+            z-index: 1000;
+            box-sizing: border-box;
+            font-size:20px;
+        }
+
+        .box h1 {
+            text-align: center;
+            color: #000000;
+            padding-top: 230px;
+        }
+
+        /* Main Box */
+        .main-box {
+            width: calc(100% - 40px);
+            height: 600px;
+          
+            border-radius: 10px;
+            margin: 50px auto;
+            box-shadow: 0px 0px 10px gray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        /* Image Slider */
+        .slider-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slider-box img {
+            width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    left: 0;
+        }
+
+        .slider-box img.active {
+            opacity: 1;
+        }
+
+        /* Navigation Buttons */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 10;
+        }
+
+        .prev { left: 10px; }
+        .next { right: 10px; }
+
+        /* Feedback Form Box */
+       .upper{
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+          
+        }
+        .container {
+            
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+            box-shadow: 0px 0px 10px gray;
+            background-color: #DAD3BE;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+        select, textarea, input {
+            width: 100%;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background: blue;
+            
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #capturedImage {
+            margin-top: 15px;
+            max-width: 100%;
+            height: auto;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="name">
+        <img src="./mainlogo.jpg" alt="Logo">
+        <div class="text-container">
+            <span>
+                <span class="digital">DIGITAL</span> 
+                <span class="dastak">दस्तक</span>
+            </span>
+            <div class="subtitle">Knock for Citizens!</div>
+        </div>
+    </div>
+    <div class="midname">
+        <marquee>शहर को बेहतर बनाने के लिए आपकी तस्वीरें और फीडबैक मायने रखते हैं! &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp; एक तस्वीर, एक बदलाव! आइए, जिम्मेदार नागरिक बनें! &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;  &nbsp;&nbsp;&nbsp;&nbsp;आपकी जागरूकता शहर को स्वच्छ और सुंदर बना सकती है! &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  आइए, बदलाव का हिस्सा बनें!
+        </marquee>
+    </div>
+    <div class="box">
+        <h1>What problems are we looking for?</h1>
+    </div>
+
+    <!-- Main Box -->
+    <div class="main-box">
+        <!-- Image Slider Box -->
+        <div class="slider-box">
+            <img src="./garbagemain.jpg" class="active" alt="Garbage Issue">
+            <img src="./pothholebig.jpg" alt="Pothole Issue">
+            <img src="./trafficmain.jpg" alt="Traffic Issue">
+            <button class="prev" onclick="prevSlide()">&#10094;</button>
+            <button class="next" onclick="nextSlide()">&#10095;</button>
+        </div>
+    </div>
+    <div class="upper">
+    <div class="container">
+        <h2>Citizen Feedback System</h2>
+        
+        <label for="state">Select State:</label>
+        <select id="state" onchange="loadDistricts()">
+            <option value="">--Select State--</option>
+            <option value="maharashtra">Maharashtra</option>
+            <option value="kerala">Kerala</option>  
+        </select>
+
+        <label for="district">Select District:</label>
+        <select id="district" onchange="loadCities()">
+            <option value="">--Select District--</option>
+        </select>
+
+        <label for="city">Select City:</label>
+        <select id="city" onchange="loadMunicipalBodies()">
+            <option value="">--Select City--</option>
+        </select>
+
+        <label for="municipal">Select Municipal Body:</label>
+        <select id="municipal">
+            <option value="">--Select Municipal Body--</option>
+        </select>
+
+        <label for="issue">Select Issue:</label>
+        <select id="issue" onchange="toggleOtherIssue()">
+            <option value="pothole">Pothole</option>
+            <option value="broken_signal">Broken Signal</option>
+            <option value="garbage">Garbage Collection</option>
+            <option value="other">Other</option>
+        </select>
+
+        <textarea id="otherIssueDesc" placeholder="Describe the issue..." style="display:none;"></textarea>
+
+        <label for="image">Upload Image (Max 1MB):</label>
+        <input type="file" id="image" accept="image/*" capture="environment">
+        
+        <img id="capturedImage" src="" alt="Captured Image" style="display:none;">
+
+        <textarea id="imageDescription" placeholder="Describe the place and issue..." style="display:none;"></textarea>
+
+        <button onclick="submitForm()">Submit</button>
+    </div>
+</div>
+<script>
+let index = 0;
+const slides = document.querySelectorAll('.slider-box img');
+
+function showSlide(i) {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[i].classList.add('active');
+}
+
+function nextSlide() {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}
+
+function prevSlide() {
+    index = (index - 1 + slides.length) % slides.length;
+    showSlide(index);
+}
+
+const districts = {
+    maharashtra: ["Ahmednagar", "Akola", "Amravati", "Aurangabad", "Beed", "Bhandara", "Buldhana", "Chandrapur", "Dhule", "Gadchiroli", "Gondia", "Hingoli", "Jalgaon", "Jalna", "Kolhapur", "Latur", "Mumbai", "Mumbai Suburban", "Nagpur", "Nanded", "Nandurbar", "Nashik", "Osmanabad", "Palghar", "Parbhani", "Pune", "Raigad", "Ratnagiri", "Sangli", "Satara", "Sindhudurg", "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"],
+    kerala: ["Alappuzha", "Ernakulam", "Idukki", "Kannur", "Kasaragod", "Kollam", "Kottayam", "Kozhikode", "Malappuram", "Palakkad", "Pathanamthitta", "Thiruvananthapuram", "Thrissur", "Wayanad"]
+};
+
+const cities = {
+    Ahmednagar: ["Ahmednagar", "Shrirampur", "Kopargaon", "Sangamner", "Rahuri", "Pathardi", "Shevgaon", "Parner", "Akole", "Jamkhed", "Karjat"],  
+    Akola: ["Akola", "Murtizapur", "Balapur", "Patur", "Telhara", "Akot"],  
+    Amravati: ["Amravati", "Achalpur", "Chandur", "Daryapur", "Morshi", "Warud", "Dhamangaon", "Anjangaon"],  
+    Aurangabad: ["Aurangabad", "Paithan", "Gangapur", "Kannad", "Vaijapur", "Sillod", "Khuldabad", "Soygaon"],  
+    Beed: ["Beed", "Parli", "Ambajogai", "Kaij", "Georai", "Majalgaon", "Patoda", "Shirur Kasar", "Ashti"],
+      Bhandara: ["Bhandara", "Tumsar", "Sakoli", "Pauni", "Mohadi", "Lakhandur", "Lakhni"],  
+            Buldhana: ["Buldhana", "Khamgaon", "Malkapur", "Shegaon", "Jalgaon Jamod", "Chikhli", "Mehkar", "Lonar", "Sindkhed Raja"],  
+            Chandrapur: ["Chandrapur", "Ballarpur", "Rajura", "Warora", "Mul", "Brahmapuri", "Gondpipri", "Pombhurna"],  
+            Dhule: ["Dhule", "Shirpur", "Sakri"],  
+            Gadchiroli: ["Gadchiroli", "Aheri", "Desaiganj", "Armori", "Chamorshi"],  
+            Gondia: ["Gondia", "Tirora", "Arjuni Morgaon", "Goregaon", "Sadak Arjuni", "Deori"],  
+            Hingoli: ["Hingoli", "Kalamnuri", "Basmath", "Sengaon", "Aundha Nagnath"],  
+            Jalgaon: ["Jalgaon", "Bhusawal", "Chopda", "Yawal", "Amalner", "Pachora", "Parola", "Raver", "Jamner", "Bodwad"],  
+            Jalna: ["Jalna", "Ambad", "Bhokardan", "Partur", "Mantha"],  
+            Kolhapur: ["Kolhapur", "Ichalkaranji", "Gadhinglaj", "Ajara", "Panhala", "Radhanagari", "Kagal"],  
+            Latur: ["Latur", "Udgir", "Ausa", "Nilanga", "Ahmadpur", "Chakur"],  
+            Mumbai: ["South Mumbai", "Suburban Mumbai"],   
+            Nagpur: ["Nagpur", "Hingna", "Kalameshwar", "Kamthi", "Katol", "Mouda", "Narkhed", "Parsioni", "Ramtek", "Savner", "Umred"],  
+            Nanded: ["Nanded", "Hadgaon", "Deglur", "Kandhar", "Biloli", "Mukhed", "Himayatnagar", "Loha", "Mahur"],  
+            Nandurbar: ["Nandurbar", "Shahada", "Taloda", "Akkalkuwa", "Dhadgaon"],  
+            Nashik: ["Nashik", "Malegaon", "Manmad", "Satana", "Sinnar", "Deolali", "Dindori", "Igatpuri", "Yeola", "Kalwan", "Chandwad"],  
+            Osmanabad: ["Osmanabad", "Tuljapur", "Omerga", "Kalamb", "Paranda"],  
+            Palghar: ["Palghar", "Vasai-Virar", "Dahanu", "Boisar", "Jawhar", "Talasari", "Vikramgad"],  
+            Parbhani: ["Parbhani", "Gangakhed", "Jintur", "Pathri", "Selu"],  
+            Pune: ["Pune City", "Pimpri-Chinchwad", "Baramati", "Talegaon", "Lonavala", "Shirur", "Daund", "Indapur", "Junnar"],  
+            Raigad: ["Alibag", "Panvel", "Pen", "Uran", "Khopoli", "Mahad", "Mangaon", "Murud"],  
+            Ratnagiri: ["Ratnagiri", "Chiplun", "Dapoli", "Guhagar", "Khed", "Rajapur"],  
+            Sangli: ["Sangli", "Miraj", "Tasgaon", "Vita", "Jat", "Islampur", "Kavathe Mahankal"],  
+            Satara: ["Satara", "Karad", "Mahabaleshwar", "Wai", "Panchgani", "Phaltan", "Koregaon"],  
+            Sindhudurg: ["Malvan", "Kankavli", "Sawantwadi", "Vengurla", "Devgad"],  
+            Solapur: ["Solapur", "Barshi", "Akkalkot", "Pandharpur", "Mangalvedha", "Sangole"],  
+            Thane: ["Thane", "Kalyan", "Dombivli", "Ulhasnagar", "Bhiwandi", "Mira-Bhayandar", "Shahapur", "Murbad"],  
+            Wardha: ["Wardha", "Hinganghat", "Deoli", "Arvi", "Pulgaon"],  
+            Washim: ["Washim", "Mangrulpir", "Karanja", "Risod", "Malegaon"],  
+            Yavatmal: ["Yavatmal", "Pusad", "Darwha", "Umarkhed", "Digras", "Arni", "Wani", "Ralegaon"] 
+};     
+           
+           
+           
+         
+
+const municipalBodies = {
+    Ahmednagar: ["Ahmednagar Municipal Council"],
+    Akola: ["Akola Municipal Corporation (AMC)"],
+    Amravati: ["Amravati Municipal Corporation (AMC)"],
+    Aurangabad: ["Aurangabad Municipal Corporation (AMC)"],
+    Beed: ["Beed Municipal Council"],
+    Bhandara: ["Bhandara Municipal Council"],
+    Buldhana: ["Buldhana Municipal Council"],
+    Chandrapur: ["Chandrapur Municipal Council"],
+    Dhule: ["Dhule Municipal Corporation (DMC)"],
+    Gadchiroli: ["Gadchiroli Municipal Council"],
+    Gondia: ["Gondia Municipal Council"],
+    Hingoli: ["Hingoli Municipal Council"],
+    Jalgaon: ["Jalgaon Municipal Corporation (JMC)"],
+    Jalna: ["Jalna Municipal Council"],
+    Kolhapur: ["Kolhapur Municipal Corporation (KMC)"],
+    Latur: ["Latur Municipal Corporation (LMC)"],
+    Mumbai: ["Brihanmumbai Municipal Corporation (BMC)"],
+    Nagpur: ["Nagpur Municipal Corporation (NMC)"],
+    Nanded: ["Nanded-Waghala Municipal Corporation (NWMC)"],
+    Nandurbar: ["Nandurbar Municipal Council"],
+    Nashik: ["Nashik Municipal Corporation (NMC)"],
+    Osmanabad: ["Osmanabad Municipal Council"],
+    Palghar: ["Palghar Municipal Council"],
+    Parbhani: ["Parbhani Municipal Council"],
+    Pune: ["Pune Municipal Corporation (PMC)", "Pimpri-Chinchwad Municipal Corporation (PCMC)"],
+    Raigad: ["Raigad Municipal Council"],
+    Ratnagiri: ["Ratnagiri Municipal Council"],
+    Sangli: ["Sangli-Miraj-Kupwad Municipal Corporation (SMKMC)"],
+    Satara: ["Satara Municipal Council"],
+    Sindhudurg: ["Sindhudurg Municipal Council"],
+    Solapur: ["Solapur Municipal Corporation (SMC)"],
+    Thane: ["Thane Municipal Corporation (TMC)"],
+    Wardha: ["Wardha Municipal Council"],
+    Washim: ["Washim Municipal Council"],
+    Yavatmal: ["Yavatmal Municipal Council"]
+};
+function submitForm() {
+    const feedbackData = {
+        state: document.getElementById("state").value,
+        district: document.getElementById("district").value,
+        city: document.getElementById("city").value,
+        municipal: document.getElementById("municipal").value,
+        issue: document.getElementById("issue").value,
+        otherIssue: document.getElementById("otherIssueDesc") ? document.getElementById("otherIssueDesc").value : "",
+        image: document.getElementById("capturedImage").src
+    };
+
+    // Store only the most recent feedback
+    localStorage.setItem("feedbacks", JSON.stringify([feedbackData]));
+
+    alert("Feedback submitted successfully!");
+}
+
+function loadDistricts() {
+    let state = document.getElementById("state").value;
+    let districtDropdown = document.getElementById("district");
+    districtDropdown.innerHTML = '<option value="">--Select District--</option>';
+    
+    if (state && districts[state]) {
+        districts[state].forEach(district => {
+            districtDropdown.innerHTML += `<option value="${district}">${district}</option>`;
+        });
+    }
+}
+
+function loadCities() {
+    let district = document.getElementById("district").value;
+    let cityDropdown = document.getElementById("city");
+    cityDropdown.innerHTML = '<option value="">--Select City--</option>';
+    
+    if (district && cities[district]) {
+        cities[district].forEach(city => {
+            cityDropdown.innerHTML += `<option value="${city}">${city}</option>`;
+        });
+    }
+    document.getElementById("municipal").innerHTML = '<option value="">--Select Municipal Body--</option>';
+}
+
+function loadMunicipalBodies() {
+    let district = document.getElementById("district").value;
+    let municipalDropdown = document.getElementById("municipal");
+    municipalDropdown.innerHTML = '<option value="">--Select Municipal Body--</option>';
+    
+    if (district && municipalBodies[district]) {
+        municipalBodies[district].forEach(municipal => {
+            municipalDropdown.innerHTML += `<option value="${municipal}">${municipal}</option>`;
+        });
+    }
+}
+
+
+
+document.getElementById("image").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById("capturedImage");
+                img.src = e.target.result;
+                img.style.display = "block";
+                document.getElementById("imageDescription").style.display = "block";
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+    
+</script>
+
+
+
+
+
+</body>
+</html>
